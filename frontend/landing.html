@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VideoLens AI - Summarize Videos Instantly</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0b10;--surface:#13151f;--border:#1e2140;--text:#e8e9f0;--muted:#71748c;--primary:#6366f1;--accent:#a78bfa}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+nav .logo{font-size:22px;font-weight:800;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-right{display:flex;gap:12px;align-items:center}
+.lang-btn{background:var(--surface);border:1px solid var(--border);color:var(--text);padding:6px 12px;border-radius:6px;font-size:12px;cursor:pointer;transition:.2s}
+.lang-btn:hover{border-color:var(--primary)}
+.btn{padding:10px 22px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;transition:.2s;border:none;text-decoration:none;display:inline-block}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:#818cf8}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--primary)}
+.btn-lg{padding:14px 36px;font-size:16px}
+.hero{text-align:center;padding:80px 0 60px}
+.hero h1{font-size:48px;font-weight:800;line-height:1.15;margin-bottom:16px}
+.hero h1 span{background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:18px;color:var(--muted);max-width:600px;margin:0 auto 32px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:60px 0}
+.f-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:28px;transition:.2s}
+.f-card:hover{border-color:var(--primary)}
+.f-card .icon{font-size:32px;margin-bottom:12px}
+.f-card h3{font-size:17px;margin-bottom:8px}
+.f-card p{color:var(--muted);font-size:14px}
+.pricing{padding:60px 0;text-align:center}
+.pricing h2{font-size:32px;margin-bottom:8px}
+.pricing .subtitle{color:var(--muted);margin-bottom:40px}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pack{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:32px 24px;text-align:center;transition:.2s}
+.pack.popular{border-color:var(--primary);position:relative}
+.pack.popular::before{content:attr(data-badge);position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--primary);color:#fff;font-size:11px;padding:4px 14px;border-radius:10px;font-weight:600}
+.pack h3{font-size:20px;margin-bottom:4px}
+.pack .credits{font-size:36px;font-weight:800;margin-bottom:4px;color:var(--primary)}
+.pack .price{font-size:28px;font-weight:700}
+.pack .unit{color:var(--muted);font-size:12px;margin-bottom:16px}
+.pack .btn{width:100%}
+.cta{text-align:center;padding:60px 0 80px;background:linear-gradient(135deg,rgba(99,102,241,.08),rgba(167,139,250,.08));border-radius:16px;margin:40px 0}
+.cta h2{font-size:28px;margin-bottom:12px}
+.cta p{color:var(--muted);margin-bottom:24px}
+footer{text-align:center;padding:30px 0;color:var(--muted);font-size:13px;border-top:1px solid var(--border)}
+@media(max-width:768px){.hero h1{font-size:32px}.features,.packs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+<nav>
+    <div class="logo">VideoLens AI</div>
+    <div class="nav-right">
+        <button class="lang-btn" onclick="toggleLang()" id="langBtn">中文</button>
+        <a href="app.html" class="btn btn-outline" data-i18n="nav_signin">Sign In</a>
+        <a href="app.html" class="btn btn-primary" data-i18n="nav_start">Get Started Free</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1><span data-i18n="hero_title">Summarize Any Video<br>in Minutes, Not Hours</span></h1>
+    <p data-i18n="hero_desc">Upload a video, get AI-powered summaries, illustrated notes, and key insights.</p>
+    <a href="app.html" class="btn btn-primary btn-lg" data-i18n="hero_cta">Start Free — 3 Videos Included</a>
+</section>
+
+<section class="features">
+    <div class="f-card"><div class="icon">✨</div><h3 data-i18n="feat1_title">AI Summary</h3><p data-i18n="feat1_desc">Get a concise, structured summary of any video content in seconds.</p></div>
+    <div class="f-card"><div class="icon">📖</div><h3 data-i18n="feat2_title">Illustrated Notes</h3><p data-i18n="feat2_desc">Auto-generated chapter-by-chapter notes with keyframe screenshots.</p></div>
+    <div class="f-card"><div class="icon">🔑</div><h3 data-i18n="feat3_title">Key Points & Difficulty</h3><p data-i18n="feat3_desc">Identify core concepts, difficulty levels, and pitfalls automatically.</p></div>
+</section>
+
+<section class="pricing" id="pricing">
+    <h2 data-i18n="pricing_title">Pay As You Go</h2>
+    <p class="subtitle" data-i18n="pricing_desc">Buy credits, use anytime. No monthly subscription.</p>
+    <div class="packs">
+        <div class="pack">
+            <h3>Starter</h3>
+            <div class="credits">10</div>
+            <div class="price">$4.99</div>
+            <div class="unit" data-i18n="pack1_unit">$0.50 per video</div>
+            <a href="app.html" class="btn btn-outline" data-i18n="pack1_btn">Buy Credits</a>
+        </div>
+        <div class="pack popular" data-badge="Popular">
+            <h3>Popular</h3>
+            <div class="credits">30</div>
+            <div class="price">$11.99</div>
+            <div class="unit" data-i18n="pack2_unit">$0.40 per video</div>
+            <a href="app.html" class="btn btn-primary" data-i18n="pack2_btn">Buy Credits</a>
+        </div>
+        <div class="pack">
+            <h3>Professional</h3>
+            <div class="credits">100</div>
+            <div class="price">$29.99</div>
+            <div class="unit" data-i18n="pack3_unit">$0.30 per video</div>
+            <a href="app.html" class="btn btn-outline" data-i18n="pack3_btn">Buy Credits</a>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <h2 data-i18n="cta_title">Ready to save hours of watching?</h2>
+    <p data-i18n="cta_desc">Get 3 free videos on signup. No credit card required.</p>
+    <a href="app.html" class="btn btn-primary btn-lg" data-i18n="cta_btn">Try Free Now</a>
+</section>
+
+<footer>&copy; 2026 VideoLens AI. All rights reserved.</footer>
+</div>
+
+<script>
+// ── i18n ──
+const LANG_KEY='vl_lang';
+let lang=localStorage.getItem(LANG_KEY)||'en';
+const T={
+en:{
+    lang_btn:'中文',
+    nav_signin:'Sign In',nav_start:'Get Started Free',
+    hero_title:'Summarize Any Video<br>in Minutes, Not Hours',
+    hero_desc:'Upload a video, get AI-powered summaries, illustrated notes, and key insights.',
+    hero_cta:'Start Free — 3 Videos Included',
+    feat1_title:'AI Summary',feat1_desc:'Get a concise, structured summary of any video content in seconds.',
+    feat2_title:'Illustrated Notes',feat2_desc:'Auto-generated chapter-by-chapter notes with keyframe screenshots.',
+    feat3_title:'Key Points & Difficulty',feat3_desc:'Identify core concepts, difficulty levels, and pitfalls automatically.',
+    pricing_title:'Pay As You Go',pricing_desc:'Buy credits, use anytime. No monthly subscription.',
+    pack1_unit:'$0.50 per video',pack1_btn:'Buy Credits',
+    pack2_unit:'$0.40 per video',pack2_btn:'Buy Credits',
+    pack3_unit:'$0.30 per video',pack3_btn:'Buy Credits',
+    cta_title:'Ready to save hours of watching?',cta_desc:'Get 3 free videos on signup. No credit card required.',
+    cta_btn:'Try Free Now',
+    popular:'Popular',
+},
+zh:{
+    lang_btn:'English',
+    nav_signin:'登录',nav_start:'免费开始',
+    hero_title:'几分钟内总结<br>任何视频',
+    hero_desc:'上传视频，获得AI驱动的总结、图文笔记和关键洞察。',
+    hero_cta:'免费开始 — 包含3次',
+    feat1_title:'AI 总结',feat1_desc:'几秒钟内获得任何视频内容的精简结构化总结。',
+    feat2_title:'图文笔记',feat2_desc:'自动生成带关键帧截图的逐章笔记。',
+    feat3_title:'重难点分析',feat3_desc:'自动识别核心概念、难度等级和常见陷阱。',
+    pricing_title:'按量付费',pricing_desc:'购买积分，随时使用。无月费。',
+    pack1_unit:'每次 $0.50',pack1_btn:'购买积分',
+    pack2_unit:'每次 $0.40',pack2_btn:'购买积分',
+    pack3_unit:'每次 $0.30',pack3_btn:'购买积分',
+    cta_title:'准备好节省几小时的观看时间了吗？',cta_desc:'注册即送3次免费。无需信用卡。',
+    cta_btn:'免费试用',
+    popular:'最受欢迎',
+}
+};
+function t(key){return (T[lang]&&T[lang][key])||key}
+function applyLang(){
+    document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});
+    document.querySelectorAll('[data-badge]').forEach(el=>{
+        if(el.classList.contains('popular'))el.setAttribute('data-badge',t('popular'))
+    });
+    document.getElementById('langBtn').textContent=t('lang_btn');
+    document.documentElement.lang=lang;
+}
+function toggleLang(){lang=lang==='en'?'zh':'en';localStorage.setItem(LANG_KEY,lang);applyLang()}
+applyLang();
+</script>
+</body>
+</html>

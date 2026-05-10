@@ -1,0 +1,6 @@
+.env
+backend/data/
+backend/frames/
+backend/uploads/
+__pycache__/
+*.pyc

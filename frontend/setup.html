@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Setup - VideoLens AI</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0f1117;--surface:#1a1d27;--border:#2a2d3a;--text:#e4e6ed;--muted:#8b8fa3;--primary:#6366f1;--success:#22c55e;--danger:#ef4444;--radius:10px}
+body{font-family:-apple-system,sans-serif;background:var(--bg);color:var(--text);display:flex;justify-content:center;padding:40px 16px}
+.container{width:100%;max-width:560px}
+h1{font-size:24px;margin-bottom:4px}
+p.sub{color:var(--muted);font-size:14px;margin-bottom:24px}
+.card{background:var(--surface);border-radius:var(--radius);padding:24px;margin-bottom:16px}
+.card h2{font-size:16px;margin-bottom:16px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+input,select{width:100%;padding:10px 14px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;margin-bottom:12px;outline:none}
+input:focus{border-color:var(--primary)}
+.btn{padding:10px 22px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:.2s}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:#818cf8}
+.msg{padding:8px 12px;border-radius:6px;font-size:13px;margin-top:8px;display:none}
+.msg.success{display:block;background:rgba(34,197,94,.1);color:var(--success)}
+.msg.error{display:block;background:rgba(239,68,68,.1);color:var(--danger)}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>⚙ Setup VideoLens AI</h1>
+<p class="sub">Configure your API keys to get started. These are stored locally on your server.</p>
+
+<div class="card">
+    <h2>API Keys</h2>
+    <label>DeepSeek API Key (required)</label>
+    <input type="password" id="deepseekKey" placeholder="sk-...">
+    <label>DeepSeek Base URL</label>
+    <input type="text" id="deepseekUrl" placeholder="https://api.deepseek.com" value="https://api.deepseek.com">
+    <label>OpenAI API Key (optional, for Whisper API)</label>
+    <input type="password" id="openaiKey" placeholder="sk-...">
+    <button class="btn btn-primary" onclick="saveSettings()">Save Configuration</button>
+    <div class="msg" id="msgApi"></div>
+</div>
+
+<div class="card">
+    <h2>Stripe (optional)</h2>
+    <label>Stripe Secret Key</label>
+    <input type="password" id="stripeKey" placeholder="sk_live_...">
+    <label>Stripe Webhook Secret</label>
+    <input type="password" id="stripeWebhook" placeholder="whsec_...">
+    <label>Pro Plan Price ID</label>
+    <input type="text" id="stripeProId" placeholder="price_...">
+    <label>Enterprise Plan Price ID</label>
+    <input type="text" id="stripeEntId" placeholder="price_...">
+    <button class="btn btn-primary" onclick="saveStripe()">Save Stripe</button>
+    <div class="msg" id="msgStripe"></div>
+</div>
+
+<p style="text-align:center;margin-top:20px"><a href="/" style="color:var(--primary)">← Back to site</a></p>
+</div>
+<script>
+(async function(){
+    try{
+        const r=await fetch('/api/admin/settings');
+        const s=await r.json();
+        if(s.deepseek_base_url)document.getElementById('deepseekUrl').value=s.deepseek_base_url;
+        if(s.stripe_price_id_pro)document.getElementById('stripeProId').value=s.stripe_price_id_pro;
+        if(s.stripe_price_id_enterprise)document.getElementById('stripeEntId').value=s.stripe_price_id_enterprise;
+    }catch(e){}
+})();
+
+async function saveSettings(){
+    const m=document.getElementById('msgApi');
+    try{
+        const fd=new FormData();
+        fd.append('key','deepseek_api_key');fd.append('value',document.getElementById('deepseekKey').value);
+        await fetch('/api/admin/settings',{method:'POST',body:fd});
+        fd.set('key','deepseek_base_url');fd.set('value',document.getElementById('deepseekUrl').value);
+        await fetch('/api/admin/settings',{method:'POST',body:fd});
+        fd.set('key','openai_api_key');fd.set('value',document.getElementById('openaiKey').value);
+        await fetch('/api/admin/settings',{method:'POST',body:fd});
+        m.className='msg success';m.textContent='Saved! Restart or just start using the app.';
+    }catch(e){m.className='msg error';m.textContent='Error: '+e.message}
+}
+
+async function saveStripe(){
+    const m=document.getElementById('msgStripe');
+    try{
+        const fd=new FormData();
+        fd.append('key','stripe_secret_key');fd.append('value',document.getElementById('stripeKey').value);
+        await fetch('/api/admin/settings',{method:'POST',body:fd});
+        fd.set('key','stripe_webhook_secret');fd.set('value',document.getElementById('stripeWebhook').value);
+        await fetch('/api/admin/settings',{method:'POST',body:fd});
+        fd.set('key','stripe_price_id_pro');fd.set('value',document.getElementById('stripeProId').value);
+        await fetch('/api/admin/settings',{method:'POST',body:fd});
+        fd.set('key','stripe_price_id_enterprise');fd.set('value',document.getElementById('stripeEntId').value);
+        await fetch('/api/admin/settings',{method:'POST',body:fd});
+        m.className='msg success';m.textContent='Stripe configured!';
+    }catch(e){m.className='msg error';m.textContent='Error: '+e.message}
+}
+</script>
+</body>
+</html>
